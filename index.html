@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>Skill Academy V3</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--text:#edf3fb;--muted:#9badc3;--line:#29384e;--blue:#69a7ff;--green:#63d6a2;--orange:#ffbd70;--red:#ff8181}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#1d3b5a 0,transparent 38%),radial-gradient(ellipse at 100% 25%,#123d3a 0,transparent 28%),linear-gradient(145deg,#080f1b,#101a2a 55%,#0b1220);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:.1px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:11px 15px;background:linear-gradient(135deg,#8bc5ff,#65d9c0);color:#071426;font-weight:750;box-shadow:0 5px 16px #4e9fbd25;transition:transform .15s ease,filter .15s ease}button:active{transform:scale(.98);filter:brightness(.96)}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#512b36;color:#ffdce1}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#0c1727;color:var(--text);outline:none}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}.app{max-width:1120px;margin:auto;padding:16px 16px 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}.brand{display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#25496a,#183b3b);border:1px solid #4d7894;display:grid;place-items:center;box-shadow:0 8px 24px #0005, inset 0 1px 0 #ffffff24}
+h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.hero{background:linear-gradient(120deg,#1a3554ed,#16413fed);border:1px solid #416887;border-radius:23px;padding:22px;margin-bottom:16px;box-shadow:0 18px 45px #0003;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff18;border-radius:50%;right:-70px;top:-85px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05;pointer-events:none}.hero>*{position:relative;z-index:1}.hero h2{font-size:23px;margin:0 0 5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:linear-gradient(155deg,rgba(22,35,54,.97),rgba(15,26,42,.97));border:1px solid #2d4058;border-radius:19px;padding:16px;margin-bottom:13px;min-width:0;box-shadow:0 8px 24px #00000018}.card h3{letter-spacing:.15px}
+.stat{font-size:25px;font-weight:800}.tag{display:inline-block;padding:5px 10px;border-radius:30px;background:#203b55;color:#c8e1ff;font-size:11px;font-weight:750;letter-spacing:.35px;border:1px solid #355572}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.stack{display:grid;gap:10px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0a1422eF;border-top:1px solid #2a4058;display:flex;justify-content:center;gap:4px;padding:9px 6px calc(9px + env(safe-area-inset-bottom));z-index:5;backdrop-filter:blur(18px);box-shadow:0 -10px 30px #0003}
+nav button{background:transparent;color:var(--muted);padding:8px 10px;font-size:11px;min-width:0;flex:1;max-width:115px}nav button.active{background:linear-gradient(135deg,#25496a,#1d4c4a);color:#f4fbff;border:1px solid #426a7e;box-shadow:inset 0 1px 0 #ffffff18}
+.page{display:none}.page.active{display:block}.progress{height:8px;border-radius:9px;background:#26364b;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#69a7ff,#63d6a2);width:0}
+.task{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:18px;margin-top:3px}
+.pillrow{display:flex;gap:7px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 11px;background:#101c2d;color:var(--muted)}.pill.selected{background:#234367;color:white;border-color:#4d86c2}
+textarea{min-height:90px;resize:vertical}.notice{background:#342c1d;border:1px solid #65512b;color:#ffe1aa;border-radius:12px;padding:11px;font-size:13px}
+.good{color:var(--green)}.warn{color:var(--orange)}.section-head{margin:20px 0 10px}.hide{display:none!important}
+@media(min-width:760px){.app{padding:24px 24px 40px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}nav{position:static;border:1px solid var(--line);border-radius:16px;margin:16px 0 20px;padding:7px}nav button{max-width:none;font-size:13px}.hero{padding:26px}}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><div class="logo" aria-label="Skill Academy logo">
+<svg viewBox="0 0 64 64" width="34" height="34" role="img" aria-label="SA">
+  <defs><linearGradient id="saGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bc5ff"/><stop offset="1" stop-color="#73f0c0"/></linearGradient></defs>
+  <path d="M14 18c0-5 4-9 9-9h18c5 0 9 4 9 9v28c0 5-4 9-9 9H23c-5 0-9-4-9-9V18Z" fill="#0c1b2d" stroke="url(#saGrad)" stroke-width="2.5"/>
+  <path d="M39 20c-3-3-13-4-16 1-4 7 15 7 15 14 0 7-12 10-21 4" fill="none" stroke="url(#saGrad)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M23 44h19" stroke="#8bc5ff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="46" cy="14" r="4" fill="#73f0c0"/>
+</svg></div><div><h1>Skill Academy <span class="small">V3 · Phase 1</span></h1><div class="small" style="letter-spacing:1.1px;text-transform:uppercase;color:#85d9ca">Learn · Work · Grow</div><div class="small" id="hello">Your personal growth workspace</div></div></div><button class="secondary" id="langBtn" onclick="toggleLang()">हिंदी</button></header>
+<nav id="nav">
+<button class="active" data-page="home" onclick="go('home')">Home</button>
+<button data-page="learning" onclick="go('learning')">Learning</button>
+<button data-page="ai" onclick="go('ai')">AI Teacher</button>
+<button data-page="work" onclick="go('work')">Work</button>
+<button data-page="fitness" onclick="go('fitness')">Workout</button>
+<button data-page="planner" onclick="go('planner')">Planner</button>
+<button data-page="data" onclick="go('data')">Data</button>
+</nav>
+
+<section id="home" class="page active">
+<div class="hero"><span class="tag">YOUR DAILY SYSTEM</span><h2 id="greeting">Build a steady day.</h2><div class="muted">Three pillars. One plan. Adjust as your day changes.</div><div class="actions"><button onclick="go('planner')">Plan my day</button><button class="secondary" onclick="go('learning')">Continue learning</button></div></div>
+<div class="grid">
+<div class="card"><div class="muted">Learning</div><div class="stat" id="learnStat">0 min</div><div class="small">Today's study time</div><div class="progress"><span id="learnBar"></span></div></div>
+<div class="card"><div class="muted">Work</div><div class="stat" id="workStat">0/0</div><div class="small">Work tasks completed</div><div class="progress"><span id="workBar"></span></div></div>
+<div class="card"><div class="muted">Workout</div><div class="stat" id="fitStat">Not logged</div><div class="small">Today's activity</div><div class="progress"><span id="fitBar"></span></div></div>
+</div>
+<div class="card"><div class="row"><h3>Today's priorities</h3><span class="tag" id="modeTag">Normal Day</span></div><div id="homeTasks" class="stack muted">No plan yet. Create one in Daily Planner.</div></div>
+<div class="notice">This is Phase 1: your information is saved on this device. Secure sign-in, cloud sync and live AI will be connected in later development phases.</div>
+</section>
+
+<section id="learning" class="page">
+<div class="row"><h2>Learning Academy</h2><span class="tag">Core skills</span></div>
+<div class="grid">
+<div class="card"><h3>English & Communication</h3><p class="muted small">Grammar · vocabulary · speaking · confidence</p><label>Today's study minutes</label><input id="engMins" type="number" min="0" placeholder="e.g. 30"><div class="actions"><button onclick="logStudy('engMins')">Save study</button></div></div>
+<div class="card"><h3>Computer Fundamentals</h3><p class="muted small">Computer basics · files · internet · digital skills</p><label>Today's study minutes</label><input id="compMins" type="number" min="0" placeholder="e.g. 25"><div class="actions"><button onclick="logStudy('compMins')">Save study</button></div></div>
+<div class="card"><h3>MS Word & Excel</h3><p class="muted small">Documents · formatting · spreadsheets · formulas</p><label>Today's study minutes</label><input id="officeMins" type="number" min="0" placeholder="e.g. 30"><div class="actions"><button onclick="logStudy('officeMins')">Save study</button></div></div>
+<div class="card"><h3>Government Exam Preparation</h3><p class="muted small">Multiple exams · choose your target later</p><label>Study minutes</label><input id="examMins" type="number" min="0" placeholder="e.g. 40"><div class="actions"><button onclick="logStudy('examMins')">Save study</button></div></div>
+<div class="card"><h3>Interest Skill</h3><p class="muted small">Optional creative or career skill</p><label>Study minutes</label><input id="interestMins" type="number" min="0" placeholder="Optional"><div class="actions"><button onclick="logStudy('interestMins')">Save study</button></div></div>
+</div>
+<div class="card"><h3>Learning notes</h3><textarea id="learnNotes" placeholder="What did you learn today? What needs revision?"></textarea><button onclick="saveNotes('learnNotes')">Save notes</button></div>
+</section>
+
+<section id="ai" class="page">
+<h2>AI Teacher</h2>
+<div class="notice">The chat screen is prepared, but live AI is not connected in this prototype. We will connect it through a secure backend so no API key is exposed in the app.</div>
+<div class="card"><h3>Choose your teacher</h3><select id="teacher"><option>Main AI Assistant</option><option>English Teacher</option><option>Computer Teacher</option><option>MS Word & Excel Teacher</option><option>Government Exam Teacher</option></select>
+<label>What do you want help with?</label><textarea id="aiPrompt" placeholder="Write your doubt, topic or goal..."></textarea><div class="actions"><button class="secondary" onclick="copyPrompt()">Copy prompt</button><button onclick="saveAIDraft()">Save question</button></div><p class="small" id="aiStatus">Voice conversation is planned for Phase 2.</p></div>
+<div class="card"><h3>AI teacher behaviour</h3><p class="muted">The teacher will adapt: supportive when you are stuck, strict when accountability is needed. It will explain step by step, ask practice questions and help review your progress.</p></div>
+</section>
+
+<section id="work" class="page">
+<h2>Work Manager</h2><div class="card"><h3>Add a work task</h3><label>Task</label><input id="workInput" placeholder="e.g. Finish today's work / buy supplies"><label>Category</label><select id="workCat"><option>Work responsibility</option><option>Errand / purchase</option><option>Income / expense</option><option>Personal task</option></select><button onclick="addTask('work')">Add task</button></div>
+<div class="card"><div class="row"><h3>Work & responsibilities</h3><span class="tag" id="workCount">0 tasks</span></div><div id="workList"></div></div>
+<div class="card"><h3>Simple money note</h3><label>Amount (₹)</label><input id="moneyAmount" type="number" min="0" placeholder="Amount"><label>Note</label><input id="moneyNote" placeholder="Expense, income or purchase note"><button onclick="saveMoney()">Save entry</button><div id="moneyList" class="small"></div></div>
+</section>
+
+<section id="fitness" class="page">
+<h2>Workout Tracker</h2><div class="card"><h3>Log today's activity</h3><label>Activity</label><select id="activity"><option>Walking</option><option>Cycling</option><option>Jogging</option><option>Bodyweight workout</option><option>Mobility / stretching</option><option>Rest / recovery</option></select><label>Minutes</label><input id="fitMinutes" type="number" min="0" placeholder="e.g. 25"><label>How did it feel?</label><select id="fitFeel"><option>Comfortable</option><option>Moderate effort</option><option>Tired — took it easy</option></select><button onclick="logFitness()">Save activity</button></div>
+<div class="card"><h3>Today's activity</h3><div id="fitList" class="muted">No activity logged yet.</div></div>
+<div class="notice">Keep activity gradual and balanced. Rest and recovery are part of the plan; do not try to make up missed sessions with extra exercise.</div>
+</section>
+
+<section id="planner" class="page">
+<h2>Smart Daily Planner</h2><div class="card"><h3>Build or adjust today's plan</h3><label>How much free time do you have now?</label><select id="freeTime"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4+ hours</option></select>
+<label>How is today going?</label><div class="pillrow" id="modePills"><button class="pill selected" onclick="setMode('normal',this)">Normal day</button><button class="pill" onclick="setMode('minimum',this)">Busy / late</button><button class="pill" onclick="setMode('extra',this)">Extra time</button></div>
+<label>Work timing / availability note</label><input id="availability" placeholder="e.g. Work until 7 PM, free after that">
+<div class="actions"><button onclick="buildPlan()">Generate / update plan</button></div></div>
+<div class="card"><div class="row"><h3>Today's flexible plan</h3><span class="tag" id="planMode">Not generated</span></div><div id="planList" class="muted">Generate a plan. You can change your available time any time.</div></div>
+<div class="card"><h3>Things to prepare / buy</h3><input id="buyInput" placeholder="Add an item or preparation task"><button onclick="addTask('buy')">Add</button><div id="buyList"></div></div>
+<div class="card"><h3>Daily review</h3><textarea id="review" placeholder="What went well? What should change tomorrow?"></textarea><button onclick="saveNotes('review')">Save review</button></div>
+</section>
+
+<section id="data" class="page">
+<h2>Data Management</h2><div class="notice">Your current prototype data is stored locally in this browser on this device. Clearing browser/app storage can remove it. Export a backup before resetting.</div>
+<div class="card"><h3>Backup & restore</h3><p class="muted small">Download your data as a JSON backup, or restore a previously exported backup.</p><div class="actions"><button onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input class="hide" id="restoreFile" type="file" accept="application/json" onchange="restoreData(event)"></div></div>
+<div class="card"><h3>Reset options</h3><p class="muted small">Reset progress and clear daily records are separate actions. Export a backup first.</p><div class="actions"><button class="secondary" onclick="resetDaily()">Clear daily data</button><button class="secondary" onclick="resetProgress()">Reset learning & fitness progress</button><button class="danger" onclick="deleteAll()">Delete all local data</button></div><p class="small" id="dataStatus"></p></div>
+<div class="card"><h3>Account & cloud sync</h3><p class="muted">Secure personal sign-in, password reset and cloud sync are planned for the backend phase. This prototype does not create a real online account.</p></div>
+</section>
+</div>
+<script>
+const KEY='skillAcademyV3Phase1';
+const today=()=>new Date().toISOString().slice(0,10);
+let state=load(); let mode='normal'; let lang='en';
+function fresh(){return {date:today(),study:0,studyBy:{},work:[],buys:[],fitness:[],money:[],notes:{},plan:[],mode:'normal',availability:''}}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));return x&&typeof x==='object'?x:fresh()}catch(e){return fresh()}}
+function save(){state.date=today();localStorage.setItem(KEY,JSON.stringify(state));render()}
+function ensureDay(){if(state.date!==today()){state.date=today();state.study=0;state.studyBy={};state.work=[];state.buys=[];state.fitness=[];state.plan=[];state.mode='normal';}}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo(0,0);render()}
+function toggleLang(){lang=lang==='en'?'hi':'en';document.getElementById('langBtn').textContent=lang==='en'?'हिंदी':'English';document.getElementById('greeting').textContent=lang==='en'?'Build a steady day.':'आज का दिन व्यवस्थित बनाएं।';}
+function logStudy(id){let n=Math.max(0,Number(document.getElementById(id).value)||0);state.study+=n;let k=id.replace('Mins','');state.studyBy[k]=(state.studyBy[k]||0)+n;document.getElementById(id).value='';save()}
+function saveNotes(id){state.notes[id]=document.getElementById(id).value;save();alert('Saved on this device.')}
+function addTask(type){let input=document.getElementById(type==='work'?'workInput':'buyInput');let v=input.value.trim();if(!v)return;let item={text:v,done:false,cat:type==='work'?document.getElementById('workCat').value:'Preparation / purchase'};(type==='work'?state.work:state.buys).push(item);input.value='';save()}
+function taskList(items,container,type){let el=document.getElementById(container);el.innerHTML='';if(!items.length){el.innerHTML='<div class="muted small">Nothing added yet.</div>';return}items.forEach((t,i)=>{let d=document.createElement('div');d.className='task';d.innerHTML=`<input type="checkbox" ${t.done?'checked':''}><div style="flex:1"><div style="${t.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(t.text)}</div><div class="small">${esc(t.cat||'')}</div></div><button class="secondary" style="padding:5px 9px" aria-label="Delete">×</button>`;d.querySelector('input').onchange=e=>{items[i].done=e.target.checked;save()};d.querySelector('button').onclick=()=>{items.splice(i,1);save()};el.appendChild(d)})}
+function setMode(m,el){mode=m;document.querySelectorAll('.pill').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')}
+function buildPlan(){let mins=Number(document.getElementById('freeTime').value);state.availability=document.getElementById('availability').value;state.mode=mode;let blocks=[];if(mode==='minimum'){blocks=[['Learning',Math.min(15,mins),'One focused revision or lesson'],['Workout',Math.min(10,Math.max(0,mins-15)),'Gentle walk or mobility'],['Work',Math.max(0,mins-25),'Only essential pending task']]}else if(mode==='extra'){blocks=[['Learning',Math.round(mins*.5),'Deep study + practice'],['Workout',Math.round(mins*.25),'Planned activity'],['Work',Math.round(mins*.25),'Errands or important tasks']]}else{blocks=[['Learning',Math.round(mins*.45),'Focused learning session'],['Workout',Math.round(mins*.25),'Moderate activity or recovery'],['Work',mins-Math.round(mins*.7),'Important task or preparation']]}state.plan=blocks.filter(x=>x[1]>0).map(x=>({name:x[0],minutes:x[1],desc:x[2],done:false}));save()}
+function planRender(){let el=document.getElementById('planList');el.innerHTML='';if(!state.plan.length){el.textContent='Generate a plan. You can change your available time any time.';return}state.plan.forEach((p,i)=>{let d=document.createElement('div');d.className='task';d.innerHTML=`<input type="checkbox" ${p.done?'checked':''}><div style="flex:1"><b>${p.name} · ${p.minutes} min</b><div class="small">${p.desc}</div></div>`;d.querySelector('input').onchange=e=>{state.plan[i].done=e.target.checked;save()};el.appendChild(d)})}
+function logFitness(){let n=Math.max(0,Number(document.getElementById('fitMinutes').value)||0);if(!n)return;state.fitness.push({activity:document.getElementById('activity').value,minutes:n,feel:document.getElementById('fitFeel').value});document.getElementById('fitMinutes').value='';save()}
+function saveMoney(){let amount=Number(document.getElementById('moneyAmount').value)||0;let note=document.getElementById('moneyNote').value.trim();if(!note)return;state.money.push({amount,note});document.getElementById('moneyAmount').value='';document.getElementById('moneyNote').value='';save()}
+function render(){ensureDay();document.getElementById('learnStat').textContent=state.study+' min';document.getElementById('learnBar').style.width=Math.min(100,state.study/120*100)+'%';let done=state.work.filter(x=>x.done).length;document.getElementById('workStat').textContent=done+'/'+state.work.length;document.getElementById('workBar').style.width=(state.work.length?done/state.work.length*100:0)+'%';let fm=state.fitness.reduce((a,x)=>a+x.minutes,0);document.getElementById('fitStat').textContent=fm?fm+' min':'Not logged';document.getElementById('fitBar').style.width=Math.min(100,fm/60*100)+'%';document.getElementById('modeTag').textContent=state.mode==='minimum'?'Minimum Day':state.mode==='extra'?'Extra Time Day':'Normal Day';document.getElementById('planMode').textContent=state.plan.length?document.getElementById('modeTag').textContent:'Not generated';document.getElementById('workCount').textContent=state.work.length+' tasks';taskList(state.work,'workList','work');taskList(state.buys,'buyList','buy');document.getElementById('fitList').innerHTML=state.fitness.length?state.fitness.map(x=>`<div class="task"><div style="flex:1"><b>${esc(x.activity)}</b><div class="small">${x.minutes} min · ${esc(x.feel)}</div></div></div>`).join(''):'No activity logged yet.';document.getElementById('moneyList').innerHTML=state.money.map(x=>`<p>₹${x.amount} — ${esc(x.note)}</p>`).join('');document.getElementById('homeTasks').innerHTML=state.plan.length?state.plan.map(x=>`<div class="task"><span>${x.done?'✓':'○'}</span><div><b>${x.name} · ${x.minutes} min</b><div class="small">${x.desc}</div></div></div>`).join(''):'No plan yet. Create one in Daily Planner.';planRender();document.getElementById('availability').value=state.availability||'';document.getElementById('review').value=state.notes.review||'';document.getElementById('learnNotes').value=state.notes.learnNotes||'';document.getElementById('dataStatus').textContent='Local data date: '+state.date}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='skill-academy-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d||typeof d!=='object'||!Array.isArray(d.work)||!Array.isArray(d.fitness))throw Error();if(confirm('Restore this backup and replace current local data?')){state=d;save();alert('Backup restored.')}}catch(err){alert('This backup file is not valid.')}e.target.value=''};r.readAsText(f)}
+function resetDaily(){if(!confirm('Clear today's planner, tasks, study and workout logs? Export a backup first if needed.'))return;let keep={notes:state.notes,money:state.money};state=fresh();state.notes=keep.notes||{};state.money=keep.money||[];save()}
+function resetProgress(){if(!confirm('Reset learning and fitness progress? Work tasks and money notes will remain.'))return;state.study=0;state.studyBy={};state.fitness=[];state.plan=[];save()}
+function deleteAll(){if(!confirm('Delete ALL Skill Academy data saved in this browser? This cannot be undone unless you have a backup.'))return;if(!confirm('Final confirmation: permanently delete all local app data?'))return;localStorage.removeItem(KEY);state=fresh();render();alert('Local app data cleared.')}
+function copyPrompt(){let t=document.getElementById('teacher').value,p=document.getElementById('aiPrompt').value;let prompt=`Act as my ${t}. Explain clearly and step by step. Adapt between supportive coaching and strict accountability. My question: ${p}`;navigator.clipboard?.writeText(prompt).then(()=>document.getElementById('aiStatus').textContent='Teacher prompt copied. Live AI connection is planned for a later phase.').catch(()=>alert(prompt))}
+function saveAIDraft(){state.notes.aiDraft=document.getElementById('teacher').value+': '+document.getElementById('aiPrompt').value;save();document.getElementById('aiStatus').textContent='Question saved locally.'}
+ensureDay();render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
